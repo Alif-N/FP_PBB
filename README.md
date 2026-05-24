@@ -1,17 +1,63 @@
-# fp_pbb
+# FP PBB - Flutter Firebase Auth & Firestore
 
-A new Flutter project.
+Project ini adalah aplikasi Flutter yang mengimplementasikan sistem manajemen pengguna (Autentikasi & Database) menggunakan **Firebase**. Aplikasi ini dirancang untuk menangani pendaftaran pengguna dengan peran tertentu (Admin/User) dan menyimpan data tambahan ke **Cloud Firestore**.
 
-## Getting Started
+## 🌟 Fitur Utama
 
-This project is a starting point for a Flutter application.
+- **Autentikasi Email & Password**: Menggunakan Firebase Authentication.
+- **Manajemen Role**: Mendukung role `Admin` dan `User` yang dipilih saat registrasi.
+- **Sinkronisasi Firestore**: Data profil pengguna (Nama, Email, Role) disimpan secara otomatis ke koleksi `users`.
+- **Reactive UI**: Status login dipantau secara real-time menggunakan `authStateChanges()`.
+- **Manajemen State**: Implementasi `UserService` untuk operasi CRUD (Create, Read, Update, Deactivate) pada data pengguna.
 
-A few resources to get you started if this is your first Flutter project:
+## 🛠️ Teknologi yang Digunakan
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Frontend**: Flutter (Dart)
+- **Backend**: 
+  - **Firebase Auth**: Untuk manajemen sesi pengguna.
+  - **Cloud Firestore**: Untuk penyimpanan database NoSQL.
+- **Plugins Utama**:
+  - `firebase_core`, `firebase_auth`, `cloud_firestore`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📁 Struktur Folder Penting
+
+- `lib/main.dart`: Inisialisasi Firebase dan konfigurasi rute aplikasi (`login`, `register`, `home`).
+- `lib/screens/`: 
+  - `login.dart`: Halaman masuk.
+  - `register.dart`: Halaman pendaftaran dengan pilihan role.
+  - `home.dart`: Halaman utama setelah berhasil login.
+- `lib/user_model.dart`: Definisi struktur data pengguna.
+- `lib/user_service.dart`: Logika bisnis untuk interaksi dengan Firestore.
+
+## 🚀 Cara Menjalankan Project
+
+### 1. Prasyarat
+- Pastikan Flutter SDK sudah terinstal (`flutter --version`).
+- Pastikan Firebase CLI sudah terinstal jika ingin mengubah konfigurasi.
+
+### 2. Setup Project
+Jalankan perintah berikut untuk mengunduh library yang dibutuhkan:
+```bash
+flutter pub get
+```
+
+### 3. Konfigurasi Firebase
+Aplikasi ini sudah dikonfigurasi menggunakan `firebase_options.dart`. Pastikan Anda memiliki akses ke project Firebase terkait atau buat project baru dan jalankan:
+```bash
+flutterfire configure
+```
+
+### 4. Menjalankan Aplikasi
+Pilih emulator atau perangkat fisik, lalu jalankan:
+```bash
+flutter run
+```
+
+## 📱 Catatan untuk iOS
+Jika Anda menjalankan di iOS, pastikan untuk melakukan `pod install` di dalam direktori `ios/`:
+```bash
+cd ios
+pod install
+cd ..
+```
+*Pastikan file `GoogleService-Info.plist` sudah ada di folder `ios/Runner/`.*
