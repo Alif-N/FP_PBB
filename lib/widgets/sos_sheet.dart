@@ -7,7 +7,6 @@ import 'package:fp_pbb/service/sos_service.dart';
 import 'package:fp_pbb/service/user_service.dart';
 import 'package:fp_pbb/theme/app_theme.dart';
 
-/// Indikator status deteksi lokasi pada sheet SOS.
 class _LocationStatus extends StatelessWidget {
   final bool locating;
   final Position? position;
@@ -141,8 +140,7 @@ class _SosSheetState extends State<_SosSheet> {
         SosRequest(
           id: '',
           userId: user.uid,
-          userName:
-              user.displayName ?? user.email?.split('@').first ?? 'Warga',
+          userName: user.displayName ?? user.email?.split('@').first ?? 'Warga',
           phone: _phoneController.text.trim().isEmpty
               ? '-'
               : _phoneController.text.trim(),
@@ -258,9 +256,7 @@ class _SosSheetState extends State<_SosSheet> {
             const SizedBox(height: 20),
             ElevatedButton.icon(
               onPressed: _sending ? null : _send,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.error,
-              ),
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
               icon: _sending
                   ? const SizedBox(
                       width: 20,

@@ -6,9 +6,7 @@ import 'package:fp_pbb/service/bmkg_service.dart';
 import 'package:fp_pbb/theme/app_theme.dart';
 import 'package:fp_pbb/widgets/earthquake_widgets.dart';
 
-/// Peta sebaran gempa BMKG di atas tile OpenStreetMap (tanpa API key).
 class MapScreen extends StatefulWidget {
-  /// Jika diisi, peta langsung fokus & menyorot gempa ini.
   final Earthquake? focus;
   const MapScreen({super.key, this.focus});
 
@@ -132,7 +130,9 @@ class _MapScreenState extends State<MapScreen> {
           if (_loading)
             const Center(child: CircularProgressIndicator())
           else if (_error != null)
-            Center(child: _ErrorCard(message: _error!, onRetry: _load))
+            Center(
+              child: _ErrorCard(message: _error!, onRetry: _load),
+            )
           else
             Positioned(
               left: 12,

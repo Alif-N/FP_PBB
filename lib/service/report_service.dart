@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fp_pbb/model/report_model.dart';
 
-/// CRUD laporan bencana warga di Firestore (koleksi `reports`).
 class ReportService {
   final _col = FirebaseFirestore.instance.collection('reports');
 
@@ -9,7 +8,6 @@ class ReportService {
     await _col.add(report.toFirestore());
   }
 
-  /// Update isi laporan (dipakai saat pengguna mengedit laporannya).
   Future<void> update(DisasterReport report) async {
     await _col.doc(report.id).update({
       'type': report.type.key,

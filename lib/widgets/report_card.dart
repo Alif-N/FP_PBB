@@ -8,14 +8,12 @@ import 'package:fp_pbb/theme/app_theme.dart';
 import 'package:fp_pbb/utils/format.dart';
 import 'package:fp_pbb/widgets/report_form_sheet.dart';
 
-/// Kartu laporan dengan aksi sesuai peran (warga/admin).
 class ReportCard extends StatelessWidget {
   final DisasterReport report;
   final bool isAdmin;
   final bool isOwner;
   final ReportService service;
 
-  /// Jika `true`, kartu hanya menampilkan info (mis. di halaman Alert).
   final bool readOnly;
 
   const ReportCard({
@@ -305,7 +303,6 @@ class ReportCard extends StatelessWidget {
       );
     }
 
-    // Tampilan untuk pemilik laporan (warga).
     if (!isOwner) return const SizedBox.shrink();
 
     if (_verified) {
@@ -446,7 +443,6 @@ class _StatusBadge extends StatelessWidget {
   }
 }
 
-/// Dropdown ubah status laporan (admin) — dipakai agar tidak mudah terpencet.
 class _StatusDropdown extends StatelessWidget {
   final ReportStatus current;
   final ValueChanged<ReportStatus> onChanged;

@@ -10,7 +10,6 @@ import 'package:fp_pbb/service/location_service.dart';
 import 'package:fp_pbb/service/report_service.dart';
 import 'package:fp_pbb/theme/app_theme.dart';
 
-/// Menampilkan form buat/edit laporan bencana.
 Future<void> showReportForm(BuildContext context, {DisasterReport? existing}) {
   return showModalBottomSheet(
     context: context,
@@ -97,9 +96,9 @@ class _ReportFormSheetState extends State<ReportFormSheet> {
       setState(() => _photoBase64 = base64Encode(bytes));
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gagal mengambil foto.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Gagal mengambil foto.')));
     }
   }
 
@@ -230,8 +229,9 @@ class _ReportFormSheetState extends State<ReportFormSheet> {
               Row(
                 children: [
                   IconButton(
-                    onPressed:
-                        _submitting ? null : () => Navigator.pop(context),
+                    onPressed: _submitting
+                        ? null
+                        : () => Navigator.pop(context),
                     icon: const Icon(Icons.arrow_back),
                     color: AppColors.textDark,
                     padding: EdgeInsets.zero,
@@ -241,9 +241,7 @@ class _ReportFormSheetState extends State<ReportFormSheet> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      _isEdit
-                          ? 'Edit Laporan Bencana'
-                          : 'Buat Laporan Bencana',
+                      _isEdit ? 'Edit Laporan Bencana' : 'Buat Laporan Bencana',
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -279,8 +277,7 @@ class _ReportFormSheetState extends State<ReportFormSheet> {
                       ),
                     )
                     .toList(),
-                onChanged: (t) =>
-                    t == null ? null : setState(() => _type = t),
+                onChanged: (t) => t == null ? null : setState(() => _type = t),
               ),
               const SizedBox(height: 18),
               const _Label('Foto Bukti (opsional)'),

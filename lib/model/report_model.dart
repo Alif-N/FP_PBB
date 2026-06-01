@@ -22,7 +22,6 @@ enum DisasterType {
   );
 }
 
-/// Status verifikasi laporan.
 enum ReportStatus {
   pending('pending', 'Menunggu', Color(0xFFF59E0B)),
   verified('verified', 'Terverifikasi', Color(0xFF16A34A)),

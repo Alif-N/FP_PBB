@@ -12,7 +12,6 @@ class Earthquake {
   final String wilayah;
   final String potensi;
   final String? dirasakan;
-  final String? shakemap;
 
   Earthquake({
     required this.tanggal,
@@ -27,20 +26,11 @@ class Earthquake {
     required this.wilayah,
     required this.potensi,
     this.dirasakan,
-    this.shakemap,
   });
 
-  /// `true` jika ada potensi tsunami (BMKG menulis "berpotensi tsunami").
   bool get tsunamiRisk {
     final p = potensi.toLowerCase();
     return p.contains('berpotensi') && !p.contains('tidak berpotensi');
-  }
-
-  /// URL gambar shakemap (jika tersedia).
-  String? get shakemapUrl {
-    final s = shakemap?.trim();
-    if (s == null || s.isEmpty) return null;
-    return 'https://data.bmkg.go.id/DataMKG/TEWS/$s';
   }
 
   factory Earthquake.fromJson(Map<String, dynamic> json) {
@@ -63,7 +53,6 @@ class Earthquake {
       wilayah: (json['Wilayah'] ?? 'Tidak diketahui').toString(),
       potensi: (json['Potensi'] ?? '-').toString(),
       dirasakan: json['Dirasakan']?.toString(),
-      shakemap: json['Shakemap']?.toString(),
     );
   }
 }

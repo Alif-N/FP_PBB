@@ -7,7 +7,6 @@ class WeatherCity {
   final String adm4;
   const WeatherCity(this.name, this.province, this.adm4);
 
-  /// Daftar kota dengan kode adm4 yang sudah diverifikasi pada API BMKG.
   static const List<WeatherCity> all = [
     WeatherCity('Jakarta', 'DKI Jakarta', '31.74.04.1003'),
     WeatherCity('Bandung', 'Jawa Barat', '32.73.09.1001'),
@@ -19,24 +18,19 @@ class WeatherCity {
   ];
 }
 
-/// Satu titik prakiraan cuaca (interval 3 jam).
 class WeatherForecast {
   final DateTime? localDateTime;
-  final double temperature; // °C
-  final int humidity; // %
-  final String description; // contoh: "Cerah Berawan"
-  final String windDirection;
-  final double windSpeed; // km/jam
-  final int cloudCover; // %
+  final double temperature;
+  final int humidity;
+  final String description;
+  final double windSpeed;
 
   WeatherForecast({
     required this.localDateTime,
     required this.temperature,
     required this.humidity,
     required this.description,
-    required this.windDirection,
     required this.windSpeed,
-    required this.cloudCover,
   });
 
   factory WeatherForecast.fromJson(Map<String, dynamic> json) {
@@ -51,13 +45,10 @@ class WeatherForecast {
       temperature: toDouble(json['t']),
       humidity: toInt(json['hu']),
       description: (json['weather_desc'] ?? '-').toString(),
-      windDirection: (json['wd'] ?? '-').toString(),
       windSpeed: toDouble(json['ws']),
-      cloudCover: toInt(json['tcc']),
     );
   }
 
-  /// Padankan deskripsi cuaca BMKG ke ikon Material (hindari SVG dari API).
   IconData get icon {
     final d = description.toLowerCase();
     if (d.contains('petir')) return Icons.thunderstorm;
@@ -74,23 +65,17 @@ class WeatherForecast {
   }
 }
 
-/// Hasil prakiraan cuaca untuk satu lokasi.
 class WeatherResult {
-  final String provinsi;
   final String kotkab;
   final String kecamatan;
-  final String desa;
   final List<WeatherForecast> forecasts;
 
   WeatherResult({
-    required this.provinsi,
     required this.kotkab,
     required this.kecamatan,
-    required this.desa,
     required this.forecasts,
   });
 
-  /// Prakiraan paling dekat dengan waktu sekarang.
   WeatherForecast? get current {
     if (forecasts.isEmpty) return null;
     final now = DateTime.now();
@@ -129,16 +114,14 @@ class WeatherResult {
         }
       }
     }
-    // Fallback: lokasi kadang juga ada di root.
+
     if (lokasi.isEmpty && json['lokasi'] is Map<String, dynamic>) {
       lokasi = json['lokasi'] as Map<String, dynamic>;
     }
 
     return WeatherResult(
-      provinsi: (lokasi['provinsi'] ?? '-').toString(),
       kotkab: (lokasi['kotkab'] ?? '-').toString(),
       kecamatan: (lokasi['kecamatan'] ?? '-').toString(),
-      desa: (lokasi['desa'] ?? '-').toString(),
       forecasts: forecasts,
     );
   }

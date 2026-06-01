@@ -4,7 +4,6 @@ import 'package:fp_pbb/screens/map_screen.dart';
 import 'package:fp_pbb/theme/app_theme.dart';
 import 'package:fp_pbb/utils/format.dart';
 
-/// Lencana bulat berisi angka magnitudo, berwarna sesuai kekuatan.
 class MagnitudeBadge extends StatelessWidget {
   final double magnitude;
   final double size;
@@ -50,7 +49,6 @@ class MagnitudeBadge extends StatelessWidget {
   }
 }
 
-/// Kartu ringkas satu gempa untuk dipakai di list.
 class EarthquakeTile extends StatelessWidget {
   final Earthquake quake;
   final VoidCallback? onTap;
@@ -158,7 +156,6 @@ class EarthquakeTile extends StatelessWidget {
   }
 }
 
-/// Bottom sheet detail lengkap satu gempa.
 Future<void> showEarthquakeDetail(BuildContext context, Earthquake q) {
   return showModalBottomSheet(
     context: context,

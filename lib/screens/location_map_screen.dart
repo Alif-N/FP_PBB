@@ -3,7 +3,6 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:fp_pbb/theme/app_theme.dart';
 
-/// Peta sederhana yang menyorot satu titik lokasi (mis. lokasi SOS warga).
 class LocationMapScreen extends StatelessWidget {
   final double latitude;
   final double longitude;

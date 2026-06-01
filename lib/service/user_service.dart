@@ -20,27 +20,4 @@ class UserService {
       'updated_at': FieldValue.serverTimestamp(),
     });
   }
-
-  Future<void> deactivateUser(String uid) async {
-    await _col.doc(uid).update({
-      'is_active': false,
-      'updated_at': FieldValue.serverTimestamp(),
-    });
-  }
-
-  Stream<List<UserModel>> watchAllUsers() {
-    return _col
-        .where('is_active', isEqualTo: true)
-        .orderBy('created_at', descending: true)
-        .snapshots()
-        .map((snap) => snap.docs.map(UserModel.fromFirestore).toList());
-  }
-
-  Stream<List<UserModel>> watchUsersByRole(UserRole role) {
-    return _col
-        .where('role', isEqualTo: role.name)
-        .where('is_active', isEqualTo: true)
-        .snapshots()
-        .map((snap) => snap.docs.map(UserModel.fromFirestore).toList());
-  }
 }

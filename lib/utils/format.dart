@@ -1,4 +1,3 @@
-/// Mengubah [dt] menjadi teks relatif berbahasa Indonesia, mis. "5 menit lalu".
 String timeAgo(DateTime? dt) {
   if (dt == null) return '-';
   final diff = DateTime.now().difference(dt);
@@ -10,15 +9,7 @@ String timeAgo(DateTime? dt) {
   return '${(diff.inDays / 30).floor()} bulan lalu';
 }
 
-const _hari = [
-  'Senin',
-  'Selasa',
-  'Rabu',
-  'Kamis',
-  'Jumat',
-  'Sabtu',
-  'Minggu',
-];
+const _hari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
 /// Format jam:menit lokal, mis. "09:05".
 String clock(DateTime? dt) {

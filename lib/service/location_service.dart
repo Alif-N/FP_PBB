@@ -1,9 +1,6 @@
 import 'package:geolocator/geolocator.dart';
 
-/// Mengambil lokasi GPS perangkat dengan penanganan izin yang aman.
 class LocationService {
-  /// Mengembalikan posisi saat ini, atau `null` bila izin ditolak / GPS mati /
-  /// timeout. Tidak pernah melempar error ke pemanggil.
   static Future<Position?> current() async {
     try {
       if (!await Geolocator.isLocationServiceEnabled()) return null;

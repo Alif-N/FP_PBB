@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 
-/// SIGAP color palette — navy + royal blue (sesuai mockup).
 class AppColors {
-  // Brand blues
-  static const Color primary = Color(0xFF1D4ED8); // royal blue (tombol, aktif)
-  static const Color primaryDark = Color(0xFF15347A); // navy (header/gradien)
-  static const Color navy = Color(0xFF1B3A6B); // navy header mockup
-  static const Color primarySoft = Color(0xFFE7EEFB); // biru sangat muda
+  static const Color primary = Color(0xFF1D4ED8);
+  static const Color primaryDark = Color(0xFF15347A);
+  static const Color navy = Color(0xFF1B3A6B);
+  static const Color primarySoft = Color(0xFFE7EEFB);
 
-  // Surfaces & text
   static const Color scaffold = Color(0xFFF3F6FC);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color textDark = Color(0xFF0F1B2D);
@@ -16,28 +13,24 @@ class AppColors {
   static const Color fieldFill = Color(0xFFEEF2F9);
   static const Color border = Color(0xFFE2E8F0);
 
-  // Status
   static const Color error = Color(0xFFDC2626);
   static const Color success = Color(0xFF16A34A);
   static const Color warning = Color(0xFFF59E0B);
   static const Color info = Color(0xFF0EA5E9);
 
-  /// Warna berdasarkan kekuatan gempa (skala Richter).
   static Color magnitude(double m) {
-    if (m >= 6.0) return const Color(0xFFB91C1C); // merah tua — besar
-    if (m >= 5.0) return const Color(0xFFEA580C); // oranye — kuat
-    if (m >= 4.0) return warning; // amber — sedang
-    return success; // hijau — ringan
+    if (m >= 6.0) return const Color(0xFFB91C1C);
+    if (m >= 5.0) return const Color(0xFFEA580C);
+    if (m >= 4.0) return warning;
+    return success;
   }
 
-  /// Gradien navy untuk header & banner.
   static const LinearGradient navyGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [Color(0xFF1B3A6B), Color(0xFF15347A)],
   );
 
-  /// Gradien royal blue untuk tombol/aksen.
   static const LinearGradient blueGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,

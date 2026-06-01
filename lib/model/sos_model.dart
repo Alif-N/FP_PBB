@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
-/// Status permintaan pertolongan (SOS) dari warga.
 enum SosStatus {
   active('active', 'Butuh Bantuan', Color(0xFFDC2626)),
   handled('handled', 'Ditangani', Color(0xFF16A34A));

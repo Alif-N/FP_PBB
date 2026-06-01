@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-/// Notifikasi lokal untuk peringatan broadcast dari admin.
-/// (Tampil di status bar saat aplikasi sedang berjalan.)
 class NotificationService {
   NotificationService._();
   static final NotificationService instance = NotificationService._();

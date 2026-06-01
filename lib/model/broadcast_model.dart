@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
-/// Tingkat keparahan peringatan broadcast.
 enum AlertLevel {
   info('info', 'Informasi', Color(0xFF0EA5E9), Icons.info_outline),
   warning('warning', 'Waspada', Color(0xFFF59E0B), Icons.warning_amber_rounded),
