@@ -61,6 +61,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
             password: _passwordController.text,
           );
 
+      await credential.user!.updateDisplayName(_nameController.text.trim());
+
       final now = DateTime.now();
       final user = UserModel(
         uid: credential.user!.uid,
@@ -97,16 +99,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
       backgroundColor: AppColors.scaffold,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
           child: Column(
             children: [
-              _TopBar(),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
+              _BrandHeader(),
+              const SizedBox(height: 28),
               _RegisterCard(
                 child: Form(
                   key: _formKey,
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
                         'Buat Akun Baru',
@@ -119,8 +122,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       const SizedBox(height: 6),
                       const Text(
-                        'Lengkapi data diri Anda untuk akses\nlayanan darurat.',
-                        textAlign: TextAlign.center,
+                        'Lengkapi data diri Anda untuk mengakses SIGAP',
+                        textAlign: TextAlign.start,
                         style: TextStyle(
                           color: AppColors.textMuted,
                           fontSize: 13,
@@ -305,33 +308,58 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 }
 
-class _TopBar extends StatelessWidget {
+class _BrandHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: const [
-          Text(
-            'SIGAP',
-            style: TextStyle(
+    return Column(
+      children: [
+        Container(
+          width: 88,
+          height: 88,
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(22),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.primary.withValues(alpha: 0.2),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Image.asset(
+            'assets/images/image 2.png',
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.medium,
+            errorBuilder: (_, _, _) => const Icon(
+              Icons.warning_amber_rounded,
               color: AppColors.primary,
-              fontSize: 20,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 2,
+              size: 40,
             ),
           ),
-          Text(
-            'Sistem Informasi Tanggap',
-            style: TextStyle(
-              color: AppColors.textMuted,
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-            ),
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          'SIGAP',
+          style: TextStyle(
+            color: AppColors.primary,
+            fontSize: 26,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 2,
           ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'SISTEM INFORMASI SIAGA BENCANA',
+          style: TextStyle(
+            color: AppColors.textMuted.withValues(alpha: 0.9),
+            fontSize: 11,
+            letterSpacing: 1.5,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -344,6 +372,7 @@ class _RegisterCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
@@ -356,43 +385,7 @@ class _RegisterCard extends StatelessWidget {
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Column(
-          children: [
-            Container(
-              width: double.infinity,
-              height: 110,
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [AppColors.primary, AppColors.primaryDark],
-                ),
-              ),
-              child: Center(
-                child: Container(
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.25),
-                    ),
-                  ),
-                  child: const Icon(
-                    Icons.shield_outlined,
-                    color: Colors.white,
-                    size: 32,
-                  ),
-                ),
-              ),
-            ),
-            Padding(padding: const EdgeInsets.all(24), child: child),
-          ],
-        ),
-      ),
+      child: child,
     );
   }
 }

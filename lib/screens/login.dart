@@ -94,7 +94,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 6),
                       const Text(
-                        'Gunakan akses resmi Anda untuk melanjutkan.',
+                        'Gunakan akun Anda untuk melanjutkan',
                         style: TextStyle(
                           color: AppColors.textMuted,
                           fontSize: 13,
@@ -259,23 +259,29 @@ class _BrandHeader extends StatelessWidget {
     return Column(
       children: [
         Container(
-          width: 72,
-          height: 72,
+          width: 88,
+          height: 88,
+          padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(18),
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.25),
-                blurRadius: 14,
+                color: AppColors.primary.withValues(alpha: 0.2),
+                blurRadius: 16,
                 offset: const Offset(0, 6),
               ),
             ],
           ),
-          child: const Icon(
-            Icons.warning_amber_rounded,
-            color: Colors.white,
-            size: 40,
+          child: Image.asset(
+            'assets/images/image 2.png',
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.medium,
+            errorBuilder: (_, _, _) => const Icon(
+              Icons.warning_amber_rounded,
+              color: AppColors.primary,
+              size: 40,
+            ),
           ),
         ),
         const SizedBox(height: 12),

@@ -30,24 +30,18 @@ class _SplashScreenState extends State<SplashScreen> {
       icon: Icons.notifications_active_outlined,
       title: 'Peringatan Real-Time',
       description:
-          'Dapatkan notifikasi siaga bencana dari sumber resmi dalam hitungan detik.',
+          'Dapatkan notifikasi siaga bencana dari sumber resmi dalam hitungan detik',
     ),
     _OnboardingSlide(
       icon: Icons.menu_book_outlined,
       title: 'Edukasi Life Skill',
       description:
-          'Pelajari langkah penyelamatan diri untuk berbagai situasi darurat.',
-    ),
-    _OnboardingSlide(
-      icon: Icons.map_outlined,
-      title: 'Lokasi Evakuasi',
-      description:
-          'Temukan titik evakuasi terdekat dengan peta interaktif dan navigasi.',
+          'Pelajari langkah penyelamatan diri untuk berbagai situasi darurat',
     ),
     _OnboardingSlide(
       icon: Icons.campaign_outlined,
       title: 'Laporan & SOS',
-      description: 'Kirim bantuan dengan satu sentuhan di saat genting.',
+      description: 'Kirim bantuan dengan satu sentuhan di saat genting',
     ),
   ];
 
@@ -102,14 +96,16 @@ class _SplashScreenState extends State<SplashScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'SIGAP',
-                    style: TextStyle(
-                      color: AppColors.primary,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 2,
-                    ),
+                  Row(
+                    children: [
+                      Image.asset(
+                        'assets/images/image 2.png',
+                        height: 60,
+                        width: 60,
+                        filterQuality: FilterQuality.medium,
+                      ),
+                      const SizedBox(width: 8),
+                    ],
                   ),
                   TextButton(
                     onPressed: _goToLogin,
