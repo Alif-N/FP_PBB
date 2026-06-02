@@ -7,6 +7,7 @@ class UserModel {
   final String name;
   final String email;
   final UserRole role;
+  final String? phoneNumber;
   final bool isActive;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -15,6 +16,7 @@ class UserModel {
     required this.uid,
     required this.name,
     required this.email,
+    required this.phoneNumber,
     this.role = UserRole.user,
     this.isActive = true,
     required this.createdAt,
@@ -31,6 +33,7 @@ class UserModel {
       isActive: data['is_active'] ?? true,
       createdAt: (data['created_at'] as Timestamp).toDate(),
       updatedAt: (data['updated_at'] as Timestamp).toDate(),
+      phoneNumber: data['phone_number'] ?? '',
     );
   }
 
@@ -42,6 +45,7 @@ class UserModel {
       'is_active': isActive,
       'created_at': Timestamp.fromDate(createdAt),
       'updated_at': Timestamp.fromDate(updatedAt),
+      'phone_number': phoneNumber,
     };
   }
 
@@ -50,6 +54,7 @@ class UserModel {
     String? email,
     UserRole? role,
     bool? isActive,
+    String? phoneNumber,
   }) {
     return UserModel(
       uid: uid,
@@ -59,6 +64,7 @@ class UserModel {
       isActive: isActive ?? this.isActive,
       createdAt: createdAt,
       updatedAt: DateTime.now(),
+      phoneNumber: phoneNumber ?? this.phoneNumber,
     );
   }
 }

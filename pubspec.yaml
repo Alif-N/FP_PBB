@@ -38,6 +38,27 @@ dependencies:
   cloud_firestore: ^6.4.1
   firebase_auth: ^6.5.1
 
+  # Networking & data (BMKG API)
+  http: ^1.2.2
+  intl: ^0.20.2
+
+  # Maps (OpenStreetMap, no API key required)
+  flutter_map: ^8.1.1
+  latlong2: ^0.9.1
+
+  # Notifikasi lokal (broadcast peringatan)
+  flutter_local_notifications: ^18.0.1
+
+  # Lokasi GPS (titik SOS & laporan warga)
+  geolocator: ^13.0.2
+
+  # Kamera/galeri untuk foto bukti laporan
+  image_picker: ^1.1.2
+
+  # ai
+  google_generative_ai: ^0.4.3
+  flutter_dotenv: ^5.2.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -60,10 +81,10 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  assets:
+    - assets/images/
+    - assets/images/disasters/
+    - .env
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
