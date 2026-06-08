@@ -58,6 +58,7 @@ dependencies:
   # ai
   google_generative_ai: ^0.4.3
   flutter_dotenv: ^5.2.1
+  gpt_markdown: ^1.1.7
 
 dev_dependencies:
   flutter_test:
