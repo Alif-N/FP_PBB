@@ -10,7 +10,14 @@ import 'package:fp_pbb/theme/app_theme.dart';
 class _LocationStatus extends StatelessWidget {
   final bool locating;
   final Position? position;
-  const _LocationStatus({required this.locating, required this.position});
+  final String? address;
+  final bool geocoding;
+  const _LocationStatus({
+    required this.locating,
+    required this.position,
+    this.address,
+    this.geocoding = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +31,19 @@ class _LocationStatus extends StatelessWidget {
     } else if (position != null) {
       color = AppColors.success;
       icon = Icons.location_on;
-      text =
-          'Lokasi terdeteksi & akan dikirim ke admin '
-          '(${position!.latitude.toStringAsFixed(4)}, '
-          '${position!.longitude.toStringAsFixed(4)})';
+      if (geocoding) {
+        text = 'Menerjemahkan alamat jalan...';
+      } else if (address != null) {
+        text =
+            'Alamat: $address '
+            '(${position!.latitude.toStringAsFixed(4)}, '
+            '${position!.longitude.toStringAsFixed(4)})';
+      } else {
+        text =
+            'Lokasi terdeteksi & akan dikirim ke admin '
+            '(${position!.latitude.toStringAsFixed(4)}, '
+            '${position!.longitude.toStringAsFixed(4)})';
+      }
     } else {
       color = AppColors.warning;
       icon = Icons.location_off;
@@ -96,6 +112,8 @@ class _SosSheetState extends State<_SosSheet> {
   bool _loadingProfile = true;
   bool _locating = true;
   Position? _position;
+  String? _address;
+  bool _geocoding = false;
 
   @override
   void initState() {
@@ -122,6 +140,15 @@ class _SosSheetState extends State<_SosSheet> {
       _position = pos;
       _locating = false;
     });
+    if (pos != null) {
+      setState(() => _geocoding = true);
+      final addr = await LocationService.reverseGeocode(pos.latitude, pos.longitude);
+      if (!mounted) return;
+      setState(() {
+        _address = addr;
+        _geocoding = false;
+      });
+    }
   }
 
   @override
@@ -147,6 +174,7 @@ class _SosSheetState extends State<_SosSheet> {
           note: _noteController.text.trim(),
           latitude: _position?.latitude,
           longitude: _position?.longitude,
+          address: _address,
           createdAt: DateTime.now(),
         ),
       );
@@ -252,7 +280,12 @@ class _SosSheetState extends State<_SosSheet> {
               ),
             ),
             const SizedBox(height: 12),
-            _LocationStatus(locating: _locating, position: _position),
+             _LocationStatus(
+               locating: _locating,
+               position: _position,
+               address: _address,
+               geocoding: _geocoding,
+             ),
             const SizedBox(height: 20),
             ElevatedButton.icon(
               onPressed: _sending ? null : _send,

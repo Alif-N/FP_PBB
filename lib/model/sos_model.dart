@@ -25,6 +25,7 @@ class SosRequest {
   final String note;
   final double? latitude;
   final double? longitude;
+  final String? address;
   final SosStatus status;
   final DateTime createdAt;
 
@@ -36,6 +37,7 @@ class SosRequest {
     required this.note,
     this.latitude,
     this.longitude,
+    this.address,
     this.status = SosStatus.active,
     required this.createdAt,
   });
@@ -54,6 +56,7 @@ class SosRequest {
       note: (data['note'] ?? '').toString(),
       latitude: toDouble(data['latitude']),
       longitude: toDouble(data['longitude']),
+      address: data['address'] as String?,
       status: SosStatus.fromKey(data['status'] as String?),
       createdAt: (data['created_at'] as Timestamp?)?.toDate() ?? DateTime.now(),
     );
@@ -66,6 +69,7 @@ class SosRequest {
     'note': note,
     'latitude': latitude,
     'longitude': longitude,
+    'address': address,
     'status': status.key,
     'created_at': Timestamp.fromDate(createdAt),
   };
