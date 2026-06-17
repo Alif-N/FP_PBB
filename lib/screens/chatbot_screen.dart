@@ -92,8 +92,12 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
       appBar: AppBar(
         elevation: 0,
         backgroundColor: Colors.transparent,
-        flexibleSpace: const DecoratedBox(
-          decoration: BoxDecoration(gradient: AppColors.navyGradient),
+        flexibleSpace: SizedBox.expand( 
+          child: Container(
+            decoration: const BoxDecoration(
+              gradient: AppColors.navyGradient, 
+            ),
+          ),
         ),
         leading: const BackButton(color: Colors.white),
         titleSpacing: 0,
@@ -169,7 +173,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
                 controller: _controller,
                 textInputAction: TextInputAction.send,
                 minLines: 1,
-                maxLines: 4,
+                maxLines: 1,
                 onSubmitted: (_) => _handleSend(),
                 style: const TextStyle(color: AppColors.textDark, fontSize: 15),
                 decoration: const InputDecoration(
