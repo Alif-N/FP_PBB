@@ -1,9 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
 import '../model/chat_message_model.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class ChatbotService {
-  // Ganti dengan API Key Gemini gratis milikmu
+  // API Key Gemini dibaca dari file .env (GEMINI_API_KEY).
   static final String _apiKey = dotenv.env['GEMINI_API_KEY'] ?? '';
   
   late final GenerativeModel _model;
@@ -31,9 +32,7 @@ class ChatbotService {
   /// Fungsi untuk mengirim pesan ke Gemini dan menerima balasan teks
   Future<ChatMessage> sendMessage(String text) async {
     try {
-      if (_chatSession == null) {
-        _chatSession = _model.startChat();
-      }
+      _chatSession ??= _model.startChat();
 
       // Menembak API secara asinkronus (menunggu balasan dari server)
       final response = await _chatSession!.sendMessage(Content.text(text));
@@ -42,8 +41,8 @@ class ChatbotService {
       return ChatMessage(text: responseText, isUser: false);
     } catch (e) {
       // Proteksi error jika kuota habis atau internet terputus
-      print("ERROR GEMINI API: $e");
-      
+      debugPrint("ERROR GEMINI API: $e");
+
       return ChatMessage(
         text: 'Gagal terhubung ke pusat server SIGAP AI. Silakan periksa koneksi internet Anda.', 
         isUser: false

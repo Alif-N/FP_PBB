@@ -44,6 +44,8 @@ class _ReportFormSheetState extends State<ReportFormSheet> {
   double? _existingLat;
   double? _existingLng;
   String? _photoBase64;
+  String? _address;
+  bool _geocoding = false;
 
   bool get _isEdit => widget.existing != null;
 
@@ -59,9 +61,22 @@ class _ReportFormSheetState extends State<ReportFormSheet> {
       _existingLng = e.longitude;
       _photoBase64 = e.photoBase64;
       _locating = false; // pakai lokasi lama, deteksi ulang opsional
+      if (e.latitude != null && e.longitude != null) {
+        _reverseGeocodeExisting(e.latitude!, e.longitude!);
+      }
     } else {
       _locate();
     }
+  }
+
+  Future<void> _reverseGeocodeExisting(double lat, double lng) async {
+    setState(() => _geocoding = true);
+    final address = await LocationService.reverseGeocode(lat, lng);
+    if (!mounted) return;
+    setState(() {
+      _address = address;
+      _geocoding = false;
+    });
   }
 
   Future<void> _locate() async {
@@ -71,6 +86,19 @@ class _ReportFormSheetState extends State<ReportFormSheet> {
       _position = pos;
       _locating = false;
     });
+
+    if (pos != null) {
+      setState(() => _geocoding = true);
+      final address = await LocationService.reverseGeocode(pos.latitude, pos.longitude);
+      if (!mounted) return;
+      setState(() {
+        _address = address;
+        _geocoding = false;
+        if (address != null && _locationController.text.isEmpty) {
+          _locationController.text = address;
+        }
+      });
+    }
   }
 
   @override
@@ -309,8 +337,13 @@ class _ReportFormSheetState extends State<ReportFormSheet> {
                 locating: _locating,
                 lat: _lat,
                 lng: _lng,
+                address: _address,
+                geocoding: _geocoding,
                 onRetry: () {
-                  setState(() => _locating = true);
+                  setState(() {
+                    _locating = true;
+                    _address = null;
+                  });
                   _locate();
                 },
               ),
@@ -466,11 +499,15 @@ class _GpsStatus extends StatelessWidget {
   final bool locating;
   final double? lat;
   final double? lng;
+  final String? address;
+  final bool geocoding;
   final VoidCallback onRetry;
   const _GpsStatus({
     required this.locating,
     required this.lat,
     required this.lng,
+    this.address,
+    this.geocoding = false,
     required this.onRetry,
   });
 
@@ -493,9 +530,15 @@ class _GpsStatus extends StatelessWidget {
     } else if (lat != null && lng != null) {
       color = AppColors.success;
       leading = Icon(Icons.location_on, color: color, size: 18);
-      text =
-          'Titik GPS dilampirkan '
-          '(${lat!.toStringAsFixed(4)}, ${lng!.toStringAsFixed(4)})';
+      if (geocoding) {
+        text = 'Menerjemahkan alamat jalan...';
+      } else if (address != null) {
+        text = 'Titik GPS: $address (${lat!.toStringAsFixed(4)}, ${lng!.toStringAsFixed(4)})';
+      } else {
+        text =
+            'Titik GPS dilampirkan '
+            '(${lat!.toStringAsFixed(4)}, ${lng!.toStringAsFixed(4)})';
+      }
       showRetry = false;
     } else {
       color = AppColors.warning;

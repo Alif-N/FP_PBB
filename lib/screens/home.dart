@@ -8,7 +8,7 @@ import 'package:fp_pbb/theme/app_theme.dart';
 import 'package:fp_pbb/utils/format.dart';
 import 'package:fp_pbb/widgets/earthquake_widgets.dart';
 import 'package:fp_pbb/widgets/sos_sheet.dart';
-import 'package:fp_pbb/screens/chatbot_screen.dart'; // Sesuaikan jika nama package projekmu berbeda
+import 'package:fp_pbb/screens/chatbot_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   /// Berpindah tab pada [MainShell] (1=Alert, 2=Panduan, 3=Laporan).
@@ -78,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final name =
         FirebaseAuth.instance.currentUser?.displayName ??
         FirebaseAuth.instance.currentUser?.email?.split('@').first ??
-        'Warga'; //
+        'Warga';
 
     return Scaffold(
       backgroundColor: Colors.transparent,

@@ -11,6 +11,7 @@ import 'package:fp_pbb/screens/login.dart';
 import 'package:fp_pbb/screens/profile.dart';
 import 'package:fp_pbb/service/broadcast_service.dart';
 import 'package:fp_pbb/service/notification_service.dart';
+import 'package:fp_pbb/service/proximity_alert_service.dart';
 import 'package:fp_pbb/theme/app_theme.dart';
 import 'package:fp_pbb/widgets/app_bottom_nav.dart';
 import 'package:fp_pbb/widgets/app_top_bar.dart';
@@ -32,6 +33,9 @@ class _MainShellState extends State<MainShell> {
   String? _lastBroadcastId;
   bool _dialogOpen = false;
 
+  // Notifikasi bencana terdekat (laporan warga + gempa BMKG).
+  final _proximityService = ProximityAlertService();
+
   @override
   void initState() {
     super.initState();
@@ -40,11 +44,13 @@ class _MainShellState extends State<MainShell> {
       _onBroadcast,
       onError: (_) {/* abaikan error stream (mis. izin saat logout) */},
     );
+    _proximityService.start();
   }
 
   @override
   void dispose() {
     _broadcastSub?.cancel();
+    _proximityService.dispose();
     super.dispose();
   }
 
